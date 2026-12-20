@@ -1,0 +1,15 @@
+lab ❯ ls -d lab/ protocol/ tests/ tools/ requirements*.txt
+lab/  protocol/  requirements-lock.txt	requirements.txt  tests/  tools/
+lab ❯ python -m pip install -q -r requirements-lock.txt
+lab ❯ python -m pip check
+No broken requirements found.
+lab ❯ python tools/environment.py
+Python 3.12.16 | Linux x86_64 | SQLite 3.55.0
+fastapi        0.141.1        OK
+uvicorn        0.52.1         OK
+httpx2         2.18.1         OK
+pydantic       2.13.4         OK
+starlette      1.11.2         OK
+pytest         9.2.0          OK
+hypothesis     6.177.1        OK
+lab ❯ 

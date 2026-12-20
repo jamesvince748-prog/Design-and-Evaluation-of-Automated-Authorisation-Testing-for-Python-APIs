@@ -1,0 +1,23 @@
+lab ❯ python -m lab > .lab/server.log 2>&1 &
+[1] 99
+lab ❯ sleep 2 && cat .lab/server.log
+INFO:     Started server process [99]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+lab ❯ python tools/probe.py
+GET /api/health   {'service': 'Authorisation Lab', 'status': 'ready', 'database': 'SQLite'}
+
+11  PUT    /api/documents/1             R08  200
+    SQLite v1 -> v2       updated       match = True
+
+12  PUT    /api/documents/1             R03  403
+    SQLite v1 -> v1       unchanged     match = True
+
+16  GET    /api/documents/1             R01  401
+    SQLite v1 -> v1       unchanged     match = True
+
+15  DELETE /api/documents/1?version=1   R04  204
+    SQLite v1 -> absent   removed       match = True
+lab ❯ kill $!
+lab ❯ 

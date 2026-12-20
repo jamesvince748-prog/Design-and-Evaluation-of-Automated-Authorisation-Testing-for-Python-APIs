@@ -1,0 +1,29 @@
+lab ❯ python -m lab > .lab/server.log 2>&1 &
+[1] 99
+lab ❯ sleep 2 && newman --version
+6.2.3
+lab ❯ newman run docs/Authorisation-Lab.postman_collection.json > .lab/newman.txt
+(node:122) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+lab ❯ tail -n 19 .lab/newman.txt
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                37 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                37 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │               146 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 1889ms                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 29.44kB (approx)                           │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 31ms [min: 12ms, max: 301ms, s.d.: 48ms] │
+└─────────────────────────────────────────────────────────────────┘
+lab ❯ kill $!
+lab ❯ 

@@ -1,0 +1,16 @@
+lab ❯ python -m lab.study
+01  run-20261220T112843Z-3e3d5d  |  Checking policy and controls
+02  3,456 policy decisions agree  |  18 distinct changes validated
+03  Frozen sequences ready  |  36 fixed + 20 x 96 generated
+04  HTTP and SQLite  |  36 / 1,956 reference checks
+04  HTTP and SQLite  |  516 / 1,956 reference checks
+04  HTTP and SQLite  |  996 / 1,956 reference checks
+04  HTTP and SQLite  |  1,476 / 1,956 reference checks
+04  HTTP and SQLite  |  1,956 / 1,956 reference checks
+05  0 HTTP disagreements  |  Scoring offline models
+    fixed      15/18 models    15/18 trials   273 checks
+    native     17/18 models   124/360 trials   27,075 checks
+    equal      14/18 models    68/360 trials   11,486 checks
+06  Verified evidence  |  27,348 offline rows  |  738 trial summaries
+Verified: run-20261220T112843Z-3e3d5d | runs/run-20261220T112843Z-3e3d5d
+lab ❯ 

@@ -1,0 +1,23 @@
+lab ❯ python -m lab.study --validate
+3,456 / 3,456 policy decisions agree  |  36 fixed expectations agree
+Model    Family                    Changed cases     Control
+O1       Ownership                    2 / 3,456       pass
+O2       Ownership                    2 / 3,456       pass
+O3       Ownership                    2 / 3,456       pass
+D1       Department                   4 / 3,456       pass
+D2       Department                   4 / 3,456       pass
+D3       Department                   2 / 3,456       pass
+R1       Role                         2 / 3,456       pass
+R2       Role                         4 / 3,456       pass
+R3       Role                         4 / 3,456       pass
+C1       Clearance                    2 / 3,456       pass
+C2       Clearance                    2 / 3,456       pass
+C3       Clearance                    2 / 3,456       pass
+M1       Missing attributes          16 / 3,456       pass
+M2       Missing attributes          16 / 3,456       pass
+M3       Missing attributes          16 / 3,456       pass
+A1       Action consistency           2 / 3,456       pass
+A2       Action consistency           2 / 3,456       pass
+A3       Action consistency           4 / 3,456       pass
+18 non-empty, distinct signatures. All controls passed.
+lab ❯ 

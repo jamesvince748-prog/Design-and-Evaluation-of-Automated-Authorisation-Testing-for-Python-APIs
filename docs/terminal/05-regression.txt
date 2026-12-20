@@ -1,0 +1,10 @@
+lab ❯ python -m pytest -q tests/test_api.py
+..............................................                                 [100%]
+46 passed in 1.25s
+lab ❯ python -m pytest -q tests/test_study.py
+.......                                                                        [100%]
+7 passed in 1.40s
+lab ❯ python -m pytest -q
+.....................................................                          [100%]
+53 passed in 2.28s
+lab ❯ 

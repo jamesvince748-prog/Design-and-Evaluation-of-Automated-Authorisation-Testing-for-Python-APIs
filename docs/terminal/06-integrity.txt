@@ -1,0 +1,20 @@
+lab ❯ python -m lab.study --verify evidence
+Verified: run-20261220T112843Z-3e3d5d | evidence
+lab ❯ python -m lab.study > .lab/repeat.log
+lab ❯ python tools/reconcile.py --repeat
+Study run-20261220T112843Z-3e3d5d
+HTTP 1956 | Unique inputs 535 | Differences 0
+Responses 200 = 517   204 = 147   401 = 215   403 = 1077
+fixed    15/18 models     15/ 18 trials       273 checks
+native   17/18 models    124/360 trials    27,075 checks
+equal    14/18 models     68/360 trials    11,486 checks
+
+Study run-20261220T112903Z-f52210
+HTTP 1956 | Unique inputs 535 | Differences 0
+Responses 200 = 517   204 = 147   401 = 215   403 = 1077
+fixed    15/18 models     15/ 18 trials       273 checks
+native   17/18 models    124/360 trials    27,075 checks
+equal    14/18 models     68/360 trials    11,486 checks
+
+PASS   Ordered inputs, HTTP outcomes and trial results agree.
+lab ❯ 

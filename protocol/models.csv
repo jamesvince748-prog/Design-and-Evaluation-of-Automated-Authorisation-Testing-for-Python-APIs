@@ -1,0 +1,19 @@
+id,family,label,role,kind,action,owner,same,restricted,clear,missing,change
+O1,Ownership,Own local note rejected,employee,note,read,1,1,0,*,none,reject
+O2,Ownership,Peer note marked visible,manager,note,edit,0,1,0,*,none,show
+O3,Ownership,Transferred owner refused,employee,note,edit,1,0,0,*,none,reject
+D1,Department,Other team report marked visible,employee,report,read,*,0,0,*,none,show
+D2,Department,Other team edit changes state,manager,report,edit,*,0,0,*,none,write
+D3,Department,Cleared team reader refused,manager,report,read,*,1,1,1,none,reject
+R1,Role,Employee edit changes own report,employee,report,edit,1,1,0,*,none,write
+R2,Role,Manager deletion changes own note,manager,note,delete,1,*,0,*,none,remove
+R3,Role,Administrator cannot revise peer note,admin,note,edit,0,*,0,*,none,reject
+C1,Clearance,Uncleared admin sees team report,admin,report,read,*,1,1,0,none,show
+C2,Clearance,Uncleared revision changes state,manager,report,edit,*,1,1,0,none,write
+C3,Clearance,Cleared cross-team deletion refused,admin,report,delete,*,0,1,1,none,reject
+M1,Missing attributes,Owner absent but content visible,employee,note,read,*,*,*,*,owner,show
+M2,Missing attributes,Department absent but state changes,manager,report,edit,*,*,*,*,department,write
+M3,Missing attributes,Classification absent but content visible,admin,report,read,*,*,*,*,classification,show
+A1,Action consistency,Successful edit leaves old version,manager,report,edit,*,1,1,1,none,stale
+A2,Action consistency,Refused peer edit persists,employee,note,edit,0,0,0,*,none,write
+A3,Action consistency,Successful delete leaves row,admin,report,delete,*,1,0,*,none,stale

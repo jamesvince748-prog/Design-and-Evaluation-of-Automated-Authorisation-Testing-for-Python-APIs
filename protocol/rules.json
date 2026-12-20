@@ -1,0 +1,61 @@
+[
+  {
+    "id": "R01",
+    "when": { "known": false },
+    "decision": "challenge",
+    "text": "An unrecognised identity must select an account."
+  },
+  {
+    "id": "R02",
+    "when": { "complete": false },
+    "decision": "deny",
+    "text": "All required attributes must be present."
+  },
+  {
+    "id": "R03",
+    "when": { "restricted": true, "clear": false },
+    "decision": "deny",
+    "text": "Restricted documents require clearance for every role."
+  },
+  {
+    "id": "R04",
+    "when": { "role": "admin" },
+    "decision": "allow",
+    "text": "An administrator may act after the preceding checks."
+  },
+  {
+    "id": "R05",
+    "when": { "action": "delete" },
+    "decision": "deny",
+    "text": "Only an administrator may delete a document."
+  },
+  {
+    "id": "R06",
+    "when": { "kind": "note", "owner": true },
+    "decision": "allow",
+    "text": "An owner may read or edit a personal note across departments."
+  },
+  {
+    "id": "R07",
+    "when": { "kind": "report", "same": true, "action": "read" },
+    "decision": "allow",
+    "text": "Staff may read a report in their own department."
+  },
+  {
+    "id": "R08",
+    "when": {
+      "kind": "report",
+      "same": true,
+      "role": "manager",
+      "action": "edit"
+    },
+    "decision": "allow",
+    "text": "A manager may edit a report in their own department."
+  },
+  {
+    "id": "R09",
+    "when": {},
+    "decision": "deny",
+    "text": "No permission applies. Preserve the document and deny access."
+  }
+]

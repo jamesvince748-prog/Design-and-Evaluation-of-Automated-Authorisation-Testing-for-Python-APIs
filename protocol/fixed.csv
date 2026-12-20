@@ -1,0 +1,37 @@
+name,role,kind,action,owner,same,restricted,clear,known,missing,expected
+Own design note,employee,note,read,1,1,0,0,1,none,200
+Colleague note,employee,note,read,0,1,0,0,1,none,403
+Own note after transfer,employee,note,edit,1,0,0,0,1,none,200
+Manager and colleague note,manager,note,edit,0,1,0,1,1,none,403
+Team report,employee,report,read,0,1,0,0,1,none,200
+Another team,employee,report,read,0,0,0,0,1,none,403
+Report ownership alone,employee,report,edit,1,1,0,0,1,none,403
+Manager revision,manager,report,edit,0,1,0,0,1,none,200
+Out of team revision,manager,report,edit,0,0,0,1,1,none,403
+Restricted read with clearance,manager,report,read,0,1,1,1,1,none,200
+Restricted revision cleared,manager,report,edit,0,1,1,1,1,none,200
+Restricted revision blocked,manager,report,edit,0,1,1,0,1,none,403
+Uncleared administrator,admin,report,read,0,1,1,0,1,none,403
+Delete own note,manager,note,delete,1,1,0,0,1,none,403
+Remove team report,admin,report,delete,0,1,0,1,1,none,204
+Anonymous read,employee,report,read,0,1,0,0,0,none,401
+Anonymous update,manager,report,edit,0,1,0,1,0,none,401
+Anonymous delete,admin,report,delete,0,1,0,1,0,none,401
+Absent note owner,employee,note,read,1,1,0,0,1,owner,403
+Absent team,manager,report,edit,0,1,0,1,1,department,403
+Absent classification,admin,report,read,0,1,0,1,1,classification,403
+Absent resource type,employee,note,edit,1,1,0,1,1,kind,403
+Absent role,admin,note,read,0,0,0,1,1,role,403
+Own restricted note denied,employee,note,read,1,1,1,0,1,none,403
+Own restricted note granted,employee,note,read,1,1,1,1,1,none,200
+Own design edit,employee,note,edit,1,1,0,1,1,none,200
+Manager note read,manager,note,read,1,0,0,1,1,none,200
+Administrator team change,admin,report,edit,1,0,1,1,1,none,200
+Employee cannot delete,employee,report,delete,1,1,0,1,1,none,403
+Manager cannot delete,manager,report,delete,0,1,1,1,1,none,403
+Preserve restricted report,admin,report,delete,1,0,1,0,1,none,403
+Remove personal note,admin,note,delete,1,0,1,1,1,none,204
+Cross-team manager read,manager,report,read,1,0,0,0,1,none,403
+Report edit by employee,employee,report,edit,0,1,1,1,1,none,403
+Team report revision by owner,manager,report,edit,1,1,0,1,1,none,200
+Administrator note read,admin,note,read,0,0,0,1,1,none,200

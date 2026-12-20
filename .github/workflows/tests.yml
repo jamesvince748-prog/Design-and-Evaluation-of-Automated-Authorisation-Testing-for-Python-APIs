@@ -1,0 +1,38 @@
+name: API tests and reproducibility
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  local-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - name: Prepare Python
+        run: |
+          python -m pip install -r requirements-lock.txt
+          python -m pip check
+          python tools/environment.py
+      - name: Check the study and test the API
+        run: |
+          python -m lab.study --verify evidence
+          python -m pytest -q --junitxml=tests.xml
+      - name: Repeat the experiment
+        run: |
+          python -m lab.study
+          python tools/reconcile.py --repeat
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: api-test-evidence
+          path: |
+            tests.xml
+            runs/
+          retention-days: 14

@@ -1,0 +1,280 @@
+newman
+
+Authorisation Lab | Shane Driushan Gomez
+
+→ 00 · Health
+  GET http://127.0.0.1:8765/api/health [200 OK, 390B, 66ms]
+  ✓  Local endpoint ready
+  ✓  Database ready
+
+→ 01 · Own design note
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.2kB, 23ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 02 · Colleague note
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.09kB, 16ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 03 · Own note after transfer
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.26kB, 15ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 04 · Manager and colleague note
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.15kB, 27ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 05 · Team report
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.19kB, 15ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 06 · Another team
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.1kB, 22ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 07 · Report ownership alone
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.16kB, 27ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 08 · Manager revision
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.25kB, 21ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 09 · Out of team revision
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.16kB, 44ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 10 · Restricted read with clearance
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.19kB, 18ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 11 · Restricted revision cleared
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.25kB, 16ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 12 · Restricted revision blocked
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.15kB, 95ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 13 · Uncleared administrator
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.09kB, 13ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 14 · Delete own note
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.09kB, 20ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 15 · Remove team report
+  POST http://127.0.0.1:8765/api/check [200 OK, 935B, 16ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 204
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 16 · Anonymous read
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.1kB, 14ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 401
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 17 · Anonymous update
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.16kB, 301ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 401
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 18 · Anonymous delete
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.11kB, 19ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 401
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 19 · Absent note owner
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.07kB, 16ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 20 · Absent team
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.13kB, 14ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 21 · Absent classification
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.09kB, 30ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 22 · Absent resource type
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.12kB, 16ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 23 · Absent role
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.07kB, 13ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 24 · Own restricted note denied
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.08kB, 13ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 25 · Own restricted note granted
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.19kB, 18ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 26 · Own design edit
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.25kB, 21ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 27 · Manager note read
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.2kB, 18ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 28 · Administrator team change
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.26kB, 12ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 29 · Employee cannot delete
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.09kB, 13ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 30 · Manager cannot delete
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.09kB, 89ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 31 · Preserve restricted report
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.11kB, 16ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 32 · Remove personal note
+  POST http://127.0.0.1:8765/api/check [200 OK, 934B, 13ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 204
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 33 · Cross-team manager read
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.1kB, 15ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 34 · Report edit by employee
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.15kB, 19ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 403
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 35 · Team report revision by owner
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.25kB, 20ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+→ 36 · Administrator note read
+  POST http://127.0.0.1:8765/api/check [200 OK, 1.19kB, 13ms]
+  ✓  Local endpoint ready
+  ✓  Document HTTP 200
+  ✓  Observation matches the rule
+  ✓  Complete match
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                37 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                37 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │               146 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 1889ms                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 29.44kB (approx)                           │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 31ms [min: 12ms, max: 301ms, s.d.: 48ms] │
+└─────────────────────────────────────────────────────────────────┘

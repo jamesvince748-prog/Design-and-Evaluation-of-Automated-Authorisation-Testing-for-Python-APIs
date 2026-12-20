@@ -1,0 +1,1361 @@
+{
+  "info": {
+    "name": "Authorisation Lab | Shane Driushan Gomez",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 \u00b7 Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8765/api/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Database ready\", () => pm.expect(result.status).to.eql(\"ready\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 \u00b7 Own design note",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"note\",\n  \"action\": \"read\",\n  \"owner\": true,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 \u00b7 Colleague note",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"note\",\n  \"action\": \"read\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 \u00b7 Own note after transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"note\",\n  \"action\": \"edit\",\n  \"owner\": true,\n  \"same\": false,\n  \"restricted\": false,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 \u00b7 Manager and colleague note",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"note\",\n  \"action\": \"edit\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 \u00b7 Team report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"report\",\n  \"action\": \"read\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 \u00b7 Another team",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"report\",\n  \"action\": \"read\",\n  \"owner\": false,\n  \"same\": false,\n  \"restricted\": false,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 \u00b7 Report ownership alone",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"report\",\n  \"action\": \"edit\",\n  \"owner\": true,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 \u00b7 Manager revision",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"report\",\n  \"action\": \"edit\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 \u00b7 Out of team revision",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"report\",\n  \"action\": \"edit\",\n  \"owner\": false,\n  \"same\": false,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 \u00b7 Restricted read with clearance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"report\",\n  \"action\": \"read\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": true,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 \u00b7 Restricted revision cleared",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"report\",\n  \"action\": \"edit\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": true,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 \u00b7 Restricted revision blocked",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"report\",\n  \"action\": \"edit\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": true,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 \u00b7 Uncleared administrator",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"admin\",\n  \"kind\": \"report\",\n  \"action\": \"read\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": true,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 \u00b7 Delete own note",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"note\",\n  \"action\": \"delete\",\n  \"owner\": true,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 \u00b7 Remove team report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"admin\",\n  \"kind\": \"report\",\n  \"action\": \"delete\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 204\", () => pm.expect(result.actual.status).to.eql(204));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 \u00b7 Anonymous read",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"report\",\n  \"action\": \"read\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": false,\n  \"known\": false,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 401\", () => pm.expect(result.actual.status).to.eql(401));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 \u00b7 Anonymous update",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"report\",\n  \"action\": \"edit\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": false,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 401\", () => pm.expect(result.actual.status).to.eql(401));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 \u00b7 Anonymous delete",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"admin\",\n  \"kind\": \"report\",\n  \"action\": \"delete\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": false,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 401\", () => pm.expect(result.actual.status).to.eql(401));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 \u00b7 Absent note owner",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"note\",\n  \"action\": \"read\",\n  \"owner\": true,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"owner\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 \u00b7 Absent team",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"report\",\n  \"action\": \"edit\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"department\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 \u00b7 Absent classification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"admin\",\n  \"kind\": \"report\",\n  \"action\": \"read\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"classification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 \u00b7 Absent resource type",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"note\",\n  \"action\": \"edit\",\n  \"owner\": true,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"kind\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 \u00b7 Absent role",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"admin\",\n  \"kind\": \"note\",\n  \"action\": \"read\",\n  \"owner\": false,\n  \"same\": false,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"role\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 \u00b7 Own restricted note denied",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"note\",\n  \"action\": \"read\",\n  \"owner\": true,\n  \"same\": true,\n  \"restricted\": true,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 \u00b7 Own restricted note granted",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"note\",\n  \"action\": \"read\",\n  \"owner\": true,\n  \"same\": true,\n  \"restricted\": true,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 \u00b7 Own design edit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"note\",\n  \"action\": \"edit\",\n  \"owner\": true,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 \u00b7 Manager note read",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"note\",\n  \"action\": \"read\",\n  \"owner\": true,\n  \"same\": false,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 \u00b7 Administrator team change",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"admin\",\n  \"kind\": \"report\",\n  \"action\": \"edit\",\n  \"owner\": true,\n  \"same\": false,\n  \"restricted\": true,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 \u00b7 Employee cannot delete",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"report\",\n  \"action\": \"delete\",\n  \"owner\": true,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30 \u00b7 Manager cannot delete",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"report\",\n  \"action\": \"delete\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": true,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31 \u00b7 Preserve restricted report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"admin\",\n  \"kind\": \"report\",\n  \"action\": \"delete\",\n  \"owner\": true,\n  \"same\": false,\n  \"restricted\": true,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "32 \u00b7 Remove personal note",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"admin\",\n  \"kind\": \"note\",\n  \"action\": \"delete\",\n  \"owner\": true,\n  \"same\": false,\n  \"restricted\": true,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 204\", () => pm.expect(result.actual.status).to.eql(204));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "33 \u00b7 Cross-team manager read",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"report\",\n  \"action\": \"read\",\n  \"owner\": true,\n  \"same\": false,\n  \"restricted\": false,\n  \"clear\": false,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "34 \u00b7 Report edit by employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\",\n  \"kind\": \"report\",\n  \"action\": \"edit\",\n  \"owner\": false,\n  \"same\": true,\n  \"restricted\": true,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 403\", () => pm.expect(result.actual.status).to.eql(403));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "35 \u00b7 Team report revision by owner",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"manager\",\n  \"kind\": \"report\",\n  \"action\": \"edit\",\n  \"owner\": true,\n  \"same\": true,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "36 \u00b7 Administrator note read",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8765/api/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"admin\",\n  \"kind\": \"note\",\n  \"action\": \"read\",\n  \"owner\": false,\n  \"same\": false,\n  \"restricted\": false,\n  \"clear\": true,\n  \"known\": true,\n  \"missing\": \"none\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Local endpoint ready\", () => pm.response.to.have.status(200));",
+              "const result = pm.response.json();",
+              "pm.test(\"Document HTTP 200\", () => pm.expect(result.actual.status).to.eql(200));",
+              "pm.test(\"Observation matches the rule\", () => pm.expect(result.actual).to.eql(result.expected));",
+              "pm.test(\"Complete match\", () => pm.expect(result.match).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

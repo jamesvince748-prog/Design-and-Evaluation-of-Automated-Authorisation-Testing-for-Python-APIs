@@ -1,0 +1,19 @@
+id,family,label,domain,changed,control,eligible,signature
+O1,Ownership,Own local note rejected,3456,2,employee/note/read/11001/none,True,2f22d8d1e499eea6bed3ca70c631bcc37e70a8833394d665a78d35010b52f0f4
+O2,Ownership,Peer note marked visible,3456,2,manager/note/edit/01011/none,True,673f7b12761a41f4c0d7a7ba1087506840a2c7ae0011e4f1fd7da095fdb1e36e
+O3,Ownership,Transferred owner refused,3456,2,employee/note/edit/10001/none,True,3d2a77d47f2958a8b46e6c55ac7e4661a2bf893463a13bfae7f52559b330102b
+D1,Department,Other team report marked visible,3456,4,employee/report/read/00001/none,True,d254f604d6a7016b618dff93aba429f9f011f054bea964b5197491c02f230fe1
+D2,Department,Other team edit changes state,3456,4,manager/report/edit/00011/none,True,f14c5360940b450d238e77d2b67e4aca1def227bce15af174bdcb997b0f0fc01
+D3,Department,Cleared team reader refused,3456,2,manager/report/read/01111/none,True,a5f194f6908c7eefc189c803c2052e194d46990a3c27e7635bc72f3957d6a6fd
+R1,Role,Employee edit changes own report,3456,2,employee/report/edit/11001/none,True,74f46c9fc7ad3cf2d2a7ac685e343e6cdf26ac79ce5396256356b59f6ce12764
+R2,Role,Manager deletion changes own note,3456,4,manager/note/delete/11001/none,True,122ec9079027e3cc2f50f5751dcaaa00b2aa697316b102b5329dd9fcc1e611f5
+R3,Role,Administrator cannot revise peer note,3456,4,admin/note/edit/00001/none,True,0c97b30f579023cb6ee15b757bf4ed88c3e121814fa1fbdb1de9b225f04ad02b
+C1,Clearance,Uncleared admin sees team report,3456,2,admin/report/read/01101/none,True,197cc98855a447351996c44f7b9a4219c6c3bf587e75b602d2488803075a2f75
+C2,Clearance,Uncleared revision changes state,3456,2,manager/report/edit/01101/none,True,a747a568e137eb4b58136f231a7c469930439cc78073ee899d9bd54ef2dd8520
+C3,Clearance,Cleared cross-team deletion refused,3456,2,admin/report/delete/00111/none,True,6be624ffef24c6349ac63cd31306456233e49ab09a0f725c1fad71053b11ab02
+M1,Missing attributes,Owner absent but content visible,3456,16,employee/note/read/11001/owner,True,f938468432c4dd623255ac7fac27349c8bfa5bc82a9bdd72802fe7cea7aa96eb
+M2,Missing attributes,Department absent but state changes,3456,16,manager/report/edit/01011/department,True,c760fe4ccdf59166ecbe25b8bc859f33658846cfeceb8d920181e61390c5e85c
+M3,Missing attributes,Classification absent but content visible,3456,16,admin/report/read/01011/classification,True,ebc0d4525a5b987c7f9db1edbf6a6aff3194669dfe95c4af0ee35626ec2bee82
+A1,Action consistency,Successful edit leaves old version,3456,2,manager/report/edit/01111/none,True,d0ce79b1bd4f1d972635137305ccfc2e7882c9120966b6ec233042208c472411
+A2,Action consistency,Refused peer edit persists,3456,2,employee/note/edit/00001/none,True,f1b83dd194bdc619e280439d39faaa5144bf283d2e62c92fc20b5322189ec5bd
+A3,Action consistency,Successful delete leaves row,3456,4,admin/report/delete/01011/none,True,e6f8328b91695638fe007befde5f1bf72299f15a09f992c2e124864e11efe88e
